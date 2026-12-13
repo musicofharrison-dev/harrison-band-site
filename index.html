@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harrison</title>
+<meta name="claude:search" content="Official landing page for Harrison, a singer-songwriter making faith-driven folk and alternative music. Visitors tap through to Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Instagram and TikTok, see the next single and find booking contact. Dark night palette with full-bleed single artwork of a rainy diner under a red neon sign, set in a refined serif. A link-in-bio style artist site.">
+<meta name="description" content="Harrison: faith-driven folk and alternative songs from Tulsa, Oklahoma. Listen on Spotify, follow on Instagram and TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--deep:#070b14;--ink:#f3efe8;--soft:#b9bfcc;--neon:#ff4d52;--line:#1f2a3d;--card:#111a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3,nav b,.date{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav b{font-size:20px;line-height:1;margin-right:auto;padding:4px 2px 5px 8px;border:1.5px solid #fff;color:#fff;letter-spacing:.3em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--soft);font-size:14px;padding:10px 2px}
+nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav .links a:not(:last-child){display:none}}
+.hero{display:grid;min-height:clamp(600px,92vh,900px);background:#0b1220 url(img/you-time.jpg) 70% 45%/cover no-repeat}
+.hero .text{align-self:end;padding-block:120px clamp(40px,7vw,88px);background:linear-gradient(180deg,rgba(7,11,20,0) 0%,rgba(7,11,20,.55) 40%,rgba(7,11,20,.92) 100%)}
+h1{font-size:clamp(72px,12vw,160px);line-height:.92;margin:0;font-weight:500}
+.tag{max-width:46ch;font-size:clamp(16px,1.8vw,19px);margin:14px 0 26px;color:#dfe3ea}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(243,239,232,.45);color:var(--ink);background:rgba(7,11,20,.35)}
+.btn:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.btn.main{background:var(--ink);color:#0b1220;border-color:var(--ink)}
+.btn:focus-visible,nav a:focus-visible,.song:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+section{padding-block:clamp(56px,8vw,112px)}
+h2{font-size:clamp(36px,5vw,54px);line-height:1.05;margin:0 0 24px;font-weight:500}
+.single{border-bottom:1px solid var(--line)}
+.single .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:760px){.single .wrap{grid-template-columns:minmax(0,1fr)}}
+.single img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 30px 80px rgba(255,77,82,.18)}
+.kicker{color:var(--neon);font-weight:600;font-size:15px;margin:0 0 6px}
+.date{font-size:clamp(44px,6vw,72px);line-height:1;margin:4px 0 18px}
+.single p{color:var(--soft);max-width:52ch}
+.show{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.show h3{margin:0 0 2px;font-size:28px;font-weight:500}
+.show p{margin:0 0 16px}
+.soon{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--neon);color:var(--neon);font-weight:600;font-size:15px}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.song{display:block;text-decoration:none}
+.song .art{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.song .art img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.song:hover .art img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.song .art img{transition:none}}
+.song .art span{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:#3a4760;padding:16px;text-align:center;line-height:1.1}
+.song strong{display:block;font-weight:600;margin-top:12px}
+.song small{color:var(--soft);font-size:14px}
+.about{background:var(--deep)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about p{margin:0 0 16px;max-width:65ch;color:var(--soft)}
+.fans{color:var(--ink)!important}
+.contact{text-align:center;border-top:1px solid var(--line)}
+.contact p{margin:0 auto 18px;max-width:50ch;color:var(--soft)}
+.mail{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3.4vw,38px);overflow-wrap:anywhere;text-decoration-color:var(--neon);text-underline-offset:6px}
+footer{background:var(--deep);padding-block:28px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.icons{display:flex;gap:8px}
+.icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.icons svg{width:18px;height:18px}
+.plat{margin:-8px 0 32px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#contact">Booking</a></span></div></nav>
+
+<header class="hero" role="img" aria-label="You Time artwork: a diner at night in the rain with a neon You Time sign">
+<div class="text"><div class="wrap">
+<h1>Harrison</h1>
+<p class="tag">Faith-driven folk and alternative songs about relationship with the Father, personal growth and honest reflection. Singer-songwriter from Tulsa, Oklahoma.</p>
+<div class="btns">
+<a class="btn main" href="https://distrokid.com/hyperfollow/harrison121/you-time" target="_blank" rel="noopener">Pre-save You Time</a>
+<a class="btn" href="https://open.spotify.com/artist/3pnPz5KBVuueIwEq8zWMan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0b1220"/><path d="M6.5 9.2c3.8-1.1 7.8-.7 11 1.1M7 12.3c3.1-.8 6.3-.5 9 .9M7.6 15.2c2.5-.6 4.9-.3 7 .8" stroke="#f3efe8" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Listen on Spotify</a>
+<a class="btn" href="https://www.instagram.com/harrisonmusicc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+<a class="btn" href="https://www.tiktok.com/@weareharrison" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3c.2 2 1.7 3.6 4 3.8v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9Z"/></svg>TikTok</a>
+</div>
+</div></div>
+</header>
+
+<section class="single" id="new"><div class="wrap">
+<img src="img/you-time.jpg" alt="You Time single artwork" width="1024" height="1024" loading="lazy">
+<div>
+<p class="kicker">New single</p>
+<h2>You Time</h2>
+<div class="date">January 15, 2027</div>
+<p>Out everywhere you stream. Pre-save it now so it lands in your library the day it drops.</p>
+<div class="btns"><a class="btn main" href="https://distrokid.com/hyperfollow/harrison121/you-time" target="_blank" rel="noopener">Pre-save You Time</a></div>
+</div>
+</div></section>
+
+<section id="music"><div class="wrap">
+<h2>Listen</h2>
+<div class="btns plat">
+<a class="btn" href="https://open.spotify.com/artist/3pnPz5KBVuueIwEq8zWMan" target="_blank" rel="noopener">Spotify</a>
+<a class="btn" href="https://music.apple.com/us/artist/harrison/1533456638" target="_blank" rel="noopener">Apple Music</a>
+<a class="btn" href="https://music.youtube.com/channel/UCAjB4SBhsj1ZNSOR26XJwCg" target="_blank" rel="noopener">YouTube Music</a>
+<a class="btn" href="https://music.amazon.com/albums/B0HCZL3PGM" target="_blank" rel="noopener">Amazon Music</a>
+<a class="btn" href="https://www.deezer.com/us/artist/126105232" target="_blank" rel="noopener">Deezer</a>
+</div>
+<div class="songs" id="songs"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Booking and contact</h2>
+<p>Coffee houses, listening rooms, house shows, markets, church and worship nights, and support slots.</p>
+<a class="mail" href="mailto:musicofharrison@gmail.com">musicofharrison@gmail.com</a>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2026 Harrison · Tulsa, Oklahoma</span>
+<span class="icons">
+<a href="https://open.spotify.com/artist/3pnPz5KBVuueIwEq8zWMan" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M6.5 9.2c3.8-1.1 7.8-.7 11 1.1M7 12.3c3.1-.8 6.3-.5 9 .9M7.6 15.2c2.5-.6 4.9-.3 7 .8" stroke="#1ed760" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+<a href="https://music.apple.com/us/artist/harrison/1533456638" target="_blank" rel="noopener" aria-label="Apple Music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V6.2l11-2.2v11.5a2.5 2.5 0 1 1-2-2.45V7.3l-7 1.4Z"/></svg></a>
+<a href="https://www.instagram.com/harrisonmusicc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a href="https://www.tiktok.com/@weareharrison" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3c.2 2 1.7 3.6 4 3.8v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9Z"/></svg></a>
+</span>
+</div></footer>
+
+<script>
+{
+const sp='https://open.spotify.com/artist/3pnPz5KBVuueIwEq8zWMan';
+const songs=[
+['You Time','Pre-save · Jan 15, 2027','img/you-time.jpg','https://distrokid.com/hyperfollow/harrison121/you-time'],
+['Windshield','Single · Jan 2026','img/windshield.jpg','https://open.spotify.com/album/1vCEcHiIZwGMwoS7AuAsFp'],
+['Where Is My Mind','Cover · Aug 2026','img/where-is-my-mind.jpg','https://open.spotify.com/album/5CLbAj6UdDrOcflnK91MBT'],
+['Bewildered','EP · 2023','img/bewildered.jpg','https://open.spotify.com/album/4S2WUOS4JfpQYelwpSnqDb'],
+['Zacchaeus','Single · 2023','img/zacchaeus.jpg','https://open.spotify.com/album/278tLC90AucME9lSlG6wv0'],
+['I Need a Life','Single · 2022','img/i-need-a-life.jpg','https://open.spotify.com/album/0Gtx39riZaVGtyWshGa1Tk'],
+['Open Eyes','Single · 2020','img/open-eyes.jpg','https://open.spotify.com/album/68bPq728Rjnx0hZmi3mf3a']
+];
+document.getElementById('songs').innerHTML=songs.map(([t,k,i,u])=>`<a class="song" href="${u||sp}" target="_blank" rel="noopener"><div class="art">${i?`<img src="${i}" alt="${t} artwork" loading="lazy">`:`<span>${t}</span>`}</div><strong>${t}</strong><small>${k}</small></a>`).join('');
+}
+</script>
+</body>
+</html>
