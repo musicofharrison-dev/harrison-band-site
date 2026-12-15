@@ -71,10 +71,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 .icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
 .icons svg{width:18px;height:18px}
 .plat{margin:-8px 0 32px}
+.play{background:var(--deep);border-top:1px solid var(--line)}
+.play p{color:var(--soft);margin:-8px 0 22px;max-width:60ch}
+#game{display:block;width:100%;max-width:900px;aspect-ratio:900/260;border-radius:6px;background:#efe4d2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#game:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#contact">Booking</a></span></div></nav>
+<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#play">Play</a> <a href="#contact">Booking</a></span></div></nav>
 
 <header class="hero" role="img" aria-label="You Time artwork: a diner at night in the rain with a neon You Time sign">
 <div class="text"><div class="wrap">
@@ -112,6 +116,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 <div class="songs" id="songs"></div>
 </div></section>
 
+<section class="play" id="play"><div class="wrap">
+<h2>Windshield: the game</h2>
+<p>Cars are coming at him fast. Help him jump them. Press space or tap the screen to jump.</p>
+<canvas id="game" tabindex="0" role="img" aria-label="Mini game: the man from the Windshield cover jumps over oncoming cars. Press space or tap to jump." width="900" height="260"></canvas>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
 <h2>Booking and contact</h2>
 <p>Coffee houses, listening rooms, house shows, markets, church and worship nights, and support slots.</p>
@@ -143,5 +153,6 @@ const songs=[
 document.getElementById('songs').innerHTML=songs.map(([t,k,i,u])=>`<a class="song" href="${u||sp}" target="_blank" rel="noopener"><div class="art">${i?`<img src="${i}" alt="${t} artwork" loading="lazy">`:`<span>${t}</span>`}</div><strong>${t}</strong><small>${k}</small></a>`).join('');
 }
 </script>
+<script src="game.js" defer></script>
 </body>
 </html>
