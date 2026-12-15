@@ -379,7 +379,7 @@
     } else if (state.mode === 'over') {
       ctx.font = '500 15px Inter, system-ui, sans-serif';
       ctx.fillText('Press space or tap to try again', W / 2, 40);
-      if (state.hit) bubble("There's A Bug On My Windshield", state.hit.x + state.hit.w * 0.35, GROUND - state.hit.h - 4);
+      if (state.hit) bubble("There's a bug on my windshield", state.hit.x + state.hit.w * 0.35, GROUND - state.hit.h - 4);
     }
   }
 
