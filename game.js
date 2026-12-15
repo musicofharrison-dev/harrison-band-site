@@ -132,27 +132,26 @@
     const run = airborne || crashed || still ? 0 : Math.sin(t * 18);
     const flap = airborne ? Math.sin(t * 40) * 0.35 : 0;
 
-    // wings (behind body)
-    for (const [ang, len] of [[0.9 + flap, 30], [1.15 + flap * 0.7, 26]]) {
+    // wings (behind body), swept down and back like the cover
+    for (const [ang, len] of [[1.95 - flap, 34], [2.25 - flap * 0.7, 29]]) {
       ctx.save();
-      ctx.translate(-5, -46);
+      ctx.translate(-6, -46);
       ctx.rotate(ang);
       ctx.beginPath();
-      ctx.ellipse(len / 2, 0, len / 2, 4.5, 0, 0, Math.PI * 2);
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(len * 0.45, -6, len, 0);
+      ctx.quadraticCurveTo(len * 0.45, 6, 0, 0);
       ctx.fill(); ctx.stroke();
       ctx.restore();
     }
 
-    // back leg then front leg (wide trouser legs like the cover)
+    // legs: a single line each, with a small foot
     const leg = (phase) => {
-      const s = airborne ? (phase > 0 ? 0.5 : -0.3) : run * phase * 0.55;
+      const s = airborne ? (phase > 0 ? 0.5 : -0.3) : run * phase * 0.55 + phase * 0.07;
       ctx.save();
       ctx.translate(-4, -24);
       ctx.rotate(s);
-      ctx.beginPath();
-      ctx.rect(-4, 0, 8, 22);
-      ctx.fill(); ctx.stroke();
-      line([-4, 22, 7, 22]); // shoe
+      line([0, 0, 0, 23, 6, 23]);
       ctx.restore();
     };
     leg(-1);
