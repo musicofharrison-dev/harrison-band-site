@@ -25,7 +25,7 @@
       mode,                 // 'ready' | 'run' | 'over'
       t: 0, score: 0, speed: 330,
       y: 0, vy: 0, air: false,
-      cars: [], spawnIn: 1.2, dash: 0, overAt: 0
+      cars: [], spawnIn: 1.2, dash: 0, overAt: 0, cleared: 0, quip: 0
     };
   }
   reset('ready');
@@ -40,7 +40,10 @@
 
   function spawnCar() {
     const type = TYPES[Math.floor(Math.random() * TYPES.length)];
-    let v = state.speed * (0.8 + Math.random() * 0.55);
+    // Most cars range from crawling to fast; now and then one comes screaming in.
+    const normal = state.speed * (0.5 + Math.random() * 1.2);
+    let scare = state.t > 1.2 && Math.random() < 0.14;
+    let v = scare ? Math.min(Math.max(state.speed * (2.6 + Math.random() * 0.8), 950), 1500) : normal;
     const dist = W + 10 - PX;
     // Keep enough time after the previous car so every car can be cleared.
     const prev = state.cars[state.cars.length - 1];
@@ -48,10 +51,10 @@
       const gap = 0.75 + Math.random() * 0.5;
       const prevArrive = Math.max(0, (prev.x + prev.w - PX) / prev.v);
       const vMax = dist / (prevArrive + gap);
-      if (vMax < state.speed * 0.7) { state.spawnIn = 0.15; return; }
-      v = Math.min(v, vMax);
+      if (v > vMax) { scare = false; v = Math.min(normal, vMax); }
+      if (v < state.speed * 0.45) { state.spawnIn = 0.15; return; }
     }
-    state.cars.push({ ...type, x: W + 10, v, wheel: 0 });
+    state.cars.push({ ...type, x: W + 10, v, wheel: 0, scare });
     state.spawnIn = 0.55 + Math.random() * 1.1 - Math.min(state.t / 120, 0.25);
   }
 
@@ -94,7 +97,16 @@
     state.spawnIn -= dt;
     if (state.spawnIn <= 0) spawnCar();
 
-    for (const c of state.cars) { c.x -= c.v * dt; c.wheel += c.v * dt / 9; }
+    for (const c of state.cars) {
+      c.x -= c.v * dt; c.wheel += c.v * dt / 9;
+      // Count each car he clears; he speaks up after the first and then every 7th.
+      if (!c.passed && c.x + c.w < PX - 12) {
+        c.passed = true;
+        state.cleared++;
+        if (state.cleared % 7 === 1) state.quip = 1.6;
+      }
+    }
+    if (state.quip > 0) state.quip -= dt;
     state.cars = state.cars.filter(c => c.x + c.w > -20);
 
     // Hitbox: his body and legs, a bit forgiving.
@@ -103,6 +115,7 @@
       const cx1 = c.x + 6, cx2 = c.x + c.w - 6, cyTop = GROUND - c.h + 5;
       if (px2 > cx1 && px1 < cx2 && pyBottom > cyTop && pyTop < GROUND) {
         state.mode = 'over';
+        state.hit = c;
         state.overAt = performance.now();
         const s = Math.floor(state.score);
         if (s > hi) { hi = s; try { localStorage.setItem(HI_KEY, String(hi)); } catch (_) {} }
@@ -290,6 +303,28 @@
     ctx.restore();
   }
 
+  // Speech bubble pointing at (tipX, tipY): from the car that hit him, or from him.
+  function bubble(text, tipX, tipY) {
+    ctx.font = '600 22px "Cormorant Garamond", Georgia, serif';
+    const tw = ctx.measureText(text).width, bw = tw + 32, bh = 44;
+    const bx = Math.max(12, Math.min(W - bw - 12, tipX + 40 - bw * 0.25)), by = Math.max(8, tipY - bh - 34);
+    ctx.save();
+    ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 18);
+    ctx.fill(); ctx.stroke();
+    // tail pointing down at the car
+    const baseX = Math.max(bx + 24, Math.min(bx + bw - 40, tipX + 34));
+    ctx.beginPath();
+    ctx.moveTo(baseX - 10, by + bh - 1);
+    ctx.lineTo(tipX, tipY);
+    ctx.lineTo(baseX + 8, by + bh - 1);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + bw / 2, by + bh / 2 + 1);
+    ctx.restore();
+  }
+
   function drawScene(now) {
     const t = state.t + (state.mode === 'ready' ? now / 1000 : 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -314,8 +349,16 @@
     ctx.lineWidth = 2; ctx.strokeStyle = FAINT;
     for (let x = -state.dash; x < W; x += 40) line([x, GROUND + 14, x + 18, GROUND + 14]);
 
-    for (const c of state.cars) drawCar(c);
+    for (const c of state.cars) {
+      if (c.scare && state.mode === 'run') {
+        ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+        for (const [dy, len] of [[-0.75, 26], [-0.45, 40], [-0.18, 30]]) line([c.x + c.w + 8, GROUND + c.h * dy, c.x + c.w + 8 + len, GROUND + c.h * dy]);
+      }
+      drawCar(c);
+    }
     drawMan(PX, GROUND + state.y, t, state.air, state.mode === 'over', state.mode === 'ready');
+
+    if (state.mode === 'run' && state.quip > 0) bubble("I'm lucky to be alive!", PX + 14, GROUND - 98);
 
     // score
     ctx.fillStyle = INK;
@@ -331,10 +374,9 @@
       ctx.font = '500 15px Inter, system-ui, sans-serif';
       ctx.fillText('Press space or tap to jump', W / 2, 120);
     } else if (state.mode === 'over') {
-      ctx.font = '600 30px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('Crash.', W / 2, 92);
       ctx.font = '500 15px Inter, system-ui, sans-serif';
-      ctx.fillText('Press space or tap to try again', W / 2, 120);
+      ctx.fillText('Press space or tap to try again', W / 2, 40);
+      if (state.hit) bubble("There's A Bug On My Windshield", state.hit.x + state.hit.w * 0.35, GROUND - state.hit.h - 4);
     }
   }
 
