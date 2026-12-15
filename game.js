@@ -205,10 +205,16 @@
     ctx.fill(); ctx.stroke();
     // long nose
     line([8, -56, 30, -50]);
-    // tired eye (heavy lid)
+    // sad eye: brow raised toward the nose, lid drooping at the outer corner
     ctx.lineWidth = 1.3;
     if (crashed) { line([2, -61, 6, -57]); line([6, -61, 2, -57]); }
-    else { line([2, -59, 6, -59]); ctx.beginPath(); ctx.arc(4.5, -58, 1.1, 0, Math.PI); ctx.stroke(); }
+    else {
+      line([1.8, -59.9, 5.4, -61.9]); // brow tilted up toward the nose
+      ctx.beginPath(); ctx.arc(4.4, -57, 2, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); // heavy lid
+      ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.arc(4.4, -56.4, 1, 0, Math.PI * 2); ctx.fill(); // pupil looking down
+      ctx.fillStyle = PAPER;
+    }
     // antennae
     ctx.lineWidth = 1.2;
     const wob = Math.sin(t * 10) * (airborne ? 3 : 1);
