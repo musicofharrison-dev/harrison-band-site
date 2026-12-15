@@ -69,7 +69,8 @@
     if (!state.air) { state.vy = -JUMP_V; state.air = true; }
   }
 
-  canvas.addEventListener('pointerdown', e => { e.preventDefault(); canvas.focus({ preventScroll: true }); jump(); });
+  canvas.addEventListener('blur', () => canvas.classList.remove('tapped'));
+  canvas.addEventListener('pointerdown', e => { e.preventDefault(); canvas.classList.add('tapped'); canvas.focus({ preventScroll: true }); jump(); });
   canvas.addEventListener('keydown', e => {
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Enter') {
       e.preventDefault();
