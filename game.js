@@ -41,7 +41,9 @@
   function spawnCar() {
     const type = TYPES[Math.floor(Math.random() * TYPES.length)];
     // Most cars range from crawling to fast; now and then one comes screaming in.
-    const normal = state.speed * (0.5 + Math.random() * 1.2);
+    // Slowest cars still pass under him within one jump (about half a second above car height).
+    const minV = Math.max(state.speed * 0.75, (type.w + 45) / 0.45);
+    const normal = Math.max(minV, state.speed * (0.75 + Math.random() * 1.0));
     let scare = state.t > 1.2 && Math.random() < 0.14;
     let v = scare ? Math.min(Math.max(state.speed * (2.6 + Math.random() * 0.8), 950), 1500) : normal;
     const dist = W + 10 - PX;
@@ -52,7 +54,7 @@
       const prevArrive = Math.max(0, (prev.x + prev.w - PX) / prev.v);
       const vMax = dist / (prevArrive + gap);
       if (v > vMax) { scare = false; v = Math.min(normal, vMax); }
-      if (v < state.speed * 0.45) { state.spawnIn = 0.15; return; }
+      if (v < minV) { state.spawnIn = 0.15; return; }
     }
     state.cars.push({ ...type, x: W + 10, v, wheel: 0, scare });
     state.spawnIn = 0.55 + Math.random() * 1.1 - Math.min(state.t / 120, 0.25);
