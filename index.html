@@ -24,7 +24,8 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
 nav b{font-size:20px;line-height:1;margin-right:auto;padding:4px 2px 5px 8px;border:1.5px solid #fff;color:#fff;letter-spacing:.3em;text-transform:uppercase}
 nav a{text-decoration:none;color:var(--soft);font-size:14px;padding:10px 2px}
 nav a:hover{color:var(--ink)}
-@media(max-width:640px){nav .links a:not(:last-child){display:none}}
+nav a.game{font-size:12px}
+@media(max-width:640px){nav .links a:not([href="#contact"]){display:none}}
 .hero{display:grid;min-height:clamp(600px,92vh,900px);background:#0b1220 url(img/you-time.jpg) 70% 45%/cover no-repeat}
 .hero .text{align-self:end;padding-block:120px clamp(40px,7vw,88px);background:linear-gradient(180deg,rgba(7,11,20,0) 0%,rgba(7,11,20,.55) 40%,rgba(7,11,20,.92) 100%)}
 h1{font-size:clamp(72px,12vw,160px);line-height:.92;margin:0;font-weight:500}
@@ -78,7 +79,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#play">Windshield: the game</a> <a href="#contact">Booking</a></span></div></nav>
+<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#contact">Booking</a> <a class="game" href="#play">Windshield: the game</a></span></div></nav>
 
 <header class="hero" role="img" aria-label="You Time artwork: a diner at night in the rain with a neon You Time sign">
 <div class="text"><div class="wrap">
