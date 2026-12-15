@@ -156,18 +156,18 @@
     };
     leg(-1);
 
-    // torso (suit jacket), leaning forward a little
+    // torso (suit jacket) with a rounded, slouched back
     ctx.beginPath();
-    ctx.moveTo(-1, -50);
-    ctx.lineTo(4, -46);
-    ctx.lineTo(1, -24);
+    ctx.moveTo(3, -46);
+    ctx.quadraticCurveTo(4, -37, 1, -24);
     ctx.lineTo(-10, -24);
-    ctx.lineTo(-8, -46);
-    ctx.closePath();
+    ctx.lineTo(-10, -37);
+    ctx.quadraticCurveTo(-11.5, -51, -2, -50);
+    ctx.quadraticCurveTo(1.5, -49.5, 3, -46);
     ctx.fill(); ctx.stroke();
     // tie
     ctx.lineWidth = 1.2;
-    line([1, -47, 0, -33]);
+    line([2, -45, 0.5, -33]);
     ctx.lineWidth = 1.6;
 
     leg(1);
@@ -192,14 +192,10 @@
     ctx.beginPath();
     ctx.arc(19.5, -39, 2.5, -Math.PI / 2, Math.PI / 2);
     ctx.stroke();
-    if (!airborne && !crashed) { // steam
-      ctx.lineWidth = 1;
-      const s = Math.sin(t * 6) * 1.5;
-      line([15 + s, -46, 14 - s, -50, 15 + s, -54]);
-      ctx.lineWidth = 1.6;
-    }
 
-    // head
+    // head hangs low and forward
+    ctx.save();
+    ctx.translate(3, 4);
     ctx.beginPath();
     ctx.arc(2, -57, 7, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
@@ -220,6 +216,7 @@
     const wob = Math.sin(t * 10) * (airborne ? 3 : 1);
     ctx.beginPath(); ctx.moveTo(0, -63); ctx.quadraticCurveTo(-4, -74, -11 + wob, -76); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-3, -62); ctx.quadraticCurveTo(-10, -70, -16 + wob, -69); ctx.stroke();
+    ctx.restore();
     ctx.restore();
   }
 
