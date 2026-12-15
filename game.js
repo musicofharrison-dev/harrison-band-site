@@ -149,7 +149,7 @@
     const leg = (phase) => {
       const s = airborne ? (phase > 0 ? 0.5 : -0.3) : run * phase * 0.55 + phase * 0.07;
       ctx.save();
-      ctx.translate(-4, -24);
+      ctx.translate(-3.5, -24);
       ctx.rotate(s);
       line([0, 0, 0, 23, 6, 23]);
       ctx.restore();
@@ -158,16 +158,16 @@
 
     // torso (suit jacket) with a rounded, slouched back
     ctx.beginPath();
-    ctx.moveTo(3, -46);
-    ctx.quadraticCurveTo(4, -37, 1, -24);
-    ctx.lineTo(-10, -24);
-    ctx.lineTo(-10, -37);
-    ctx.quadraticCurveTo(-11.5, -51, -2, -50);
-    ctx.quadraticCurveTo(1.5, -49.5, 3, -46);
+    ctx.moveTo(2, -46);
+    ctx.quadraticCurveTo(2.5, -37, -0.5, -24);
+    ctx.lineTo(-7, -24);
+    ctx.lineTo(-7.5, -37);
+    ctx.quadraticCurveTo(-9, -50.5, -1.5, -50);
+    ctx.quadraticCurveTo(1, -49.5, 2, -46);
     ctx.fill(); ctx.stroke();
     // tie
     ctx.lineWidth = 1.2;
-    line([2, -45, 0.5, -33]);
+    line([1, -45, -0.5, -33]);
     ctx.lineWidth = 1.6;
 
     leg(1);
