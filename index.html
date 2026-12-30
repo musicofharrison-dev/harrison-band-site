@@ -51,6 +51,16 @@ h2{font-size:clamp(36px,5vw,54px);line-height:1.05;margin:0 0 24px;font-weight:5
 .show h3{margin:0 0 2px;font-size:28px;font-weight:500}
 .show p{margin:0 0 16px}
 .soon{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--neon);color:var(--neon);font-weight:600;font-size:15px}
+.live{background:var(--deep);border-bottom:1px solid var(--line)}
+.live .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,5vw,72px)}
+@media(max-width:760px){.live .wrap{grid-template-columns:minmax(0,1fr)}}
+.live h2{margin-bottom:10px}
+.live .date{font-size:clamp(28px,3.4vw,40px);margin:0}
+.live p:not(.kicker){margin:0 0 20px;max-width:52ch;color:var(--soft)}
+.live dl{margin:0 0 26px;border-top:1px solid var(--line)}
+.live dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.live dt{color:var(--soft)}
+.live dd{margin:0}
 .songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
 .song{display:block;text-decoration:none}
 .song .art{aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
@@ -82,7 +92,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#new">New single</a> <a href="#music">Music</a> <a href="#contact">Booking</a> <a class="game" href="#play">Windshield: the game</a></span></div></nav>
+<nav><div class="wrap"><b>Harrison</b><span class="links"><a href="#show">Show</a> <a href="#new">New single</a> <a href="#music">Music</a> <a href="#contact">Booking</a> <a class="game" href="#play">Windshield: the game</a></span></div></nav>
 
 <header class="hero" role="img" aria-label="You Time artwork: a diner at night in the rain with a neon You Time sign">
 <div class="text"><div class="wrap">
@@ -97,6 +107,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 </div>
 </div></div>
 </header>
+
+<section class="live" id="show"><div class="wrap">
+<div>
+<p class="kicker">Live in Tulsa</p>
+<h2>Sound &amp; Form</h2>
+<div class="date">Friday, January 15, 2027</div>
+</div>
+<div>
+<p>A night of live music featuring Harrison at Chimera Cafe in downtown Tulsa, presented by The Drawing Board. It’s the same day “You Time” comes out.</p>
+<dl>
+<div><dt>Time</dt><dd>Doors 6:30 PM, music 7 PM</dd></div>
+<div><dt>Place</dt><dd>Chimera Cafe, 212 N Main St, Tulsa, OK 74103</dd></div>
+<div><dt>Tickets</dt><dd>$15 per person</dd></div>
+</dl>
+<div class="btns"><a class="btn tix" href="https://thedrawingboardtulsa.netlify.app/#/event/harrison-new-frequency" target="_blank" rel="noopener">Get Tickets</a></div>
+</div>
+</div></section>
 
 <section class="single" id="new"><div class="wrap">
 <img src="img/you-time.jpg" alt="You Time single artwork" width="1024" height="1024" loading="lazy">
